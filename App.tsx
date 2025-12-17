@@ -9,13 +9,13 @@ import DriverDashboard from './components/DriverDashboard';
 import ManagerDashboard from './components/ManagerDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import ProfileScreen from './components/ProfileScreen';
+import SupportChat from './components/SupportChat';
 
 const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<AppScreen>(AppScreen.WELCOME);
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLIENT);
   const [isDarkMode, setIsDarkMode] = useState(true);
 
-  // Initialize theme based on HTML class or system preference
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
@@ -117,10 +117,13 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-slate-100 dark:bg-slate-900 transition-colors duration-500">
+    <div className="flex justify-center items-center min-h-screen bg-slate-100 dark:bg-slate-900 transition-colors duration-500 overflow-hidden">
       {/* Mobile Frame Container */}
       <div className="w-full h-screen sm:h-[844px] sm:w-[390px] bg-white dark:bg-[#0B1120] sm:rounded-[3rem] sm:border-[8px] sm:border-slate-800 shadow-2xl overflow-hidden relative font-sans transition-colors duration-500">
         {renderScreen()}
+        
+        {/* Support Chat is available everywhere except Welcome screen */}
+        {currentScreen !== AppScreen.WELCOME && <SupportChat />}
       </div>
     </div>
   );

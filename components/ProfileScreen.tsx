@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { ArrowLeft, Camera, User, Mail, Phone, MapPin, LogOut, Save, Package, Truck } from 'lucide-react';
+import { ArrowLeft, Camera, User, Mail, Phone, MapPin, LogOut, Save, Package, Truck, Trash2, RotateCcw } from 'lucide-react';
+import { FirestoreService } from '../lib/db';
 
 interface ProfileScreenProps {
   onBack: () => void;
@@ -26,7 +27,12 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onLogout }) => {
 
   const handleSave = () => {
     setIsEditing(false);
-    // Logic to save profile would go here
+  };
+
+  const handleReset = () => {
+    if (window.confirm("Voulez-vous réinitialiser l'application ? Cela effacera toutes les données de démo et vos commandes personnalisées.")) {
+        FirestoreService.clearAllData();
+    }
   };
 
   return (
@@ -111,42 +117,29 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onLogout }) => {
                             />
                         </div>
                     </div>
-
-                    <div className="space-y-1">
-                        <label className="text-xs text-slate-400 font-medium ml-1">Téléphone</label>
-                        <div className={`flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-transparent transition-all ${isEditing ? 'focus-within:border-blue-500/50 focus-within:bg-white dark:focus-within:bg-slate-900' : ''}`}>
-                            <Phone size={18} className="text-slate-400" />
-                            <input 
-                                type="tel" 
-                                value={phone} 
-                                onChange={(e) => setPhone(e.target.value)}
-                                disabled={!isEditing}
-                                className="bg-transparent w-full outline-none text-slate-800 dark:text-white disabled:opacity-70 disabled:cursor-not-allowed"
-                            />
-                        </div>
-                    </div>
-
-                    <div className="space-y-1">
-                        <label className="text-xs text-slate-400 font-medium ml-1">Adresse par défaut</label>
-                        <div className={`flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-transparent transition-all ${isEditing ? 'focus-within:border-blue-500/50 focus-within:bg-white dark:focus-within:bg-slate-900' : ''}`}>
-                            <MapPin size={18} className="text-slate-400" />
-                            <input 
-                                type="text" 
-                                value={address} 
-                                onChange={(e) => setAddress(e.target.value)}
-                                disabled={!isEditing}
-                                className="bg-transparent w-full outline-none text-slate-800 dark:text-white disabled:opacity-70 disabled:cursor-not-allowed"
-                            />
-                        </div>
-                    </div>
                 </div>
+            </div>
+
+            {/* Danger Zone */}
+            <div className="bg-white dark:bg-[#151F32] p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                <h3 className="text-sm font-semibold text-red-500 uppercase tracking-wider mb-4">Zone de danger</h3>
+                <button 
+                    onClick={handleReset}
+                    className="w-full flex items-center justify-between p-3 rounded-xl bg-red-500/5 hover:bg-red-500/10 text-red-600 transition-colors group"
+                >
+                    <div className="flex items-center gap-3">
+                        <RotateCcw size={18} className="group-hover:rotate-[-45deg] transition-transform" />
+                        <span className="text-sm font-bold">Réinitialiser les données</span>
+                    </div>
+                    <Trash2 size={16} />
+                </button>
             </div>
         </div>
 
         {/* Logout Button */}
         <button 
             onClick={onLogout}
-            className="w-full bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 p-4 rounded-xl flex items-center justify-center gap-2 font-semibold hover:bg-red-100 dark:hover:bg-red-900/20 transition-colors mb-4"
+            className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 p-4 rounded-xl flex items-center justify-center gap-2 font-bold shadow-lg mb-8"
         >
             <LogOut size={20} />
             Se déconnecter
@@ -163,7 +156,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack, onLogout }) => {
             <Truck size={24} />
             <span className="text-[10px] font-medium">Livraisons</span>
         </button>
-        <button className="flex flex-col items-center gap-1.5 text-cyan-500">
+        <button className="flex flex-col items-center gap-1.5 text-blue-600">
             <User size={24} />
             <span className="text-[10px] font-bold">Profil</span>
         </button>
