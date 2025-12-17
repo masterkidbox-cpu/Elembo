@@ -1,0 +1,8 @@
+{
+  "name": "Elembo Livraison New",
+  "description": "Application mobile de livraison rapide et fiable - Service iOS et Android.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
